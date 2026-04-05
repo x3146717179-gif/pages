@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+@utility container-shell {
+  @apply mx-auto max-w-7xl px-6 sm:px-8 lg:px-12;
+}
+
+@utility card-surface {
+  @apply rounded-[2rem] border border-zinc-200 bg-white/75 shadow-[0_30px_80px_-40px_rgba(24,24,27,0.28)] backdrop-blur transition duration-300;
+}
+
+@utility animate-fade-up {
+  animation: fadeUp 0.8s ease-out both;
+}
+
+@utility animate-fade-up-delay {
+  animation: fadeUp 0.95s ease-out 0.12s both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
